@@ -77,7 +77,7 @@ func (r *Repository) ListOpenEvents(ctx context.Context, limit, offset int) ([]m
 	const query = `
 		SELECT ` + eventColumns + `
 		FROM events
-		WHERE is_open = true AND deadline > now()
+		WHERE is_open = true AND deadline > now() AND start_time > now()
 		ORDER BY deadline ASC
 		LIMIT $1 OFFSET $2`
 

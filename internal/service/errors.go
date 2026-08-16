@@ -14,4 +14,5 @@ var (
 	ErrForbidden            = errors.New("forbidden")
 	ErrInvalidAnswers       = errors.New("invalid answers")
 	ErrEventAlreadyStarted  = errors.New("event has already started")
+	ErrInvalidEventWindow   = errors.New("event start time must be before deadline")
 )

@@ -29,6 +29,10 @@ func statusForError(err error) (int, bool) {
 		return http.StatusConflict, true
 	case errors.Is(err, service.ErrInvalidAnswers):
 		return http.StatusBadRequest, true
+	case errors.Is(err, service.ErrEventAlreadyStarted):
+		return http.StatusBadRequest, true
+	case errors.Is(err, service.ErrInvalidEventWindow):
+		return http.StatusBadRequest, true
 	default:
 		return http.StatusInternalServerError, false
 	}

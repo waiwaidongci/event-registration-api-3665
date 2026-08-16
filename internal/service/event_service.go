@@ -47,6 +47,12 @@ func (s *EventService) Create(ctx context.Context, adminID int64, input CreateEv
 	if !input.Deadline.After(time.Now()) {
 		return nil, errors.New("deadline must be in the future")
 	}
+	if !input.StartTime.After(time.Now()) {
+		return nil, ErrEventAlreadyStarted
+	}
+	if !input.StartTime.Before(input.Deadline) {
+		return nil, ErrInvalidEventWindow
+	}
 	if err := validateQuestions(input.Questions); err != nil {
 		return nil, err
 	}
