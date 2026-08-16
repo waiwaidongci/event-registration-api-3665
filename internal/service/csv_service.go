@@ -85,6 +85,13 @@ func formatAnswer(value any) string {
 		}
 		sort.Strings(parts)
 		return joinNonEmpty(parts, ";")
+	case []string:
+		parts := make([]string, 0, len(v))
+		for _, item := range v {
+			parts = append(parts, fmt.Sprintf("%v", item))
+		}
+		sort.Strings(parts)
+		return joinNonEmpty(parts, ";")
 	default:
 		return fmt.Sprintf("%v", v)
 	}

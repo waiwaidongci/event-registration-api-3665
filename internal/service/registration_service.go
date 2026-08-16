@@ -162,7 +162,7 @@ func validateAnswers(questions []model.Question, answers map[string]any) error {
 				return fmt.Errorf("%w: %s must be a string", ErrInvalidAnswers, question.Key)
 			}
 		case "checkbox":
-			if _, ok := value.([]any); !ok {
+			if !isCheckboxArray(value) {
 				return fmt.Errorf("%w: %s must be an array", ErrInvalidAnswers, question.Key)
 			}
 		}
@@ -178,8 +178,19 @@ func isEmptyAnswer(value any) bool {
 		return len(v) == 0
 	case []any:
 		return len(v) == 0
+	case []string:
+		return len(v) == 0
 	case map[string]any:
 		return len(v) == 0
+	default:
+		return false
+	}
+}
+
+func isCheckboxArray(value any) bool {
+	switch value.(type) {
+	case []any, []string:
+		return true
 	default:
 		return false
 	}
