@@ -23,12 +23,17 @@ type AuthService struct {
 	tokenTTL  time.Duration
 }
 
+const defaultAuthTokenTTL = 24 * time.Hour
+
 type LoginResult struct {
 	Token string      `json:"token"`
 	User  *model.User `json:"user"`
 }
 
 func NewAuthService(users UserRepository, jwtSecret string, tokenTTL time.Duration) *AuthService {
+	if tokenTTL <= 0 {
+		tokenTTL = defaultAuthTokenTTL
+	}
 	return &AuthService{users: users, jwtSecret: jwtSecret, tokenTTL: tokenTTL}
 }
 

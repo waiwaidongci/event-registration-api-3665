@@ -16,6 +16,9 @@ type Claims struct {
 }
 
 func GenerateToken(userID int64, username, role, secret string, ttl time.Duration) (string, error) {
+	if ttl <= 0 {
+		return "", errors.New("token ttl must be positive")
+	}
 	now := time.Now()
 	claims := Claims{
 		Username: username,

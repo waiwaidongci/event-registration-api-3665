@@ -36,13 +36,5 @@ func getenv(key, fallback string) string {
 }
 
 func getenvDuration(key string, fallback time.Duration) time.Duration {
-	value := os.Getenv(key)
-	if value == "" {
-		return fallback
-	}
-	duration, err := time.ParseDuration(value)
-	if err != nil {
-		return fallback
-	}
-	return duration
+	return parsePositiveDuration(os.Getenv(key), fallback)
 }
