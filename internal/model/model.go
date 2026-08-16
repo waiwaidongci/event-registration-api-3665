@@ -54,7 +54,7 @@ type RegistrationDetail struct {
 }
 
 func (r *Registration) UnmarshalAnswers(data []byte) error {
-	if len(data) == 0 {
+	if len(data) == 0 || string(data) == "null" {
 		r.Answers = map[string]any{}
 		return nil
 	}
