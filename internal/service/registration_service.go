@@ -186,10 +186,7 @@ func isEmptyAnswer(value any) bool {
 }
 
 func answersToJSON(answers map[string]any) ([]byte, error) {
-	if answers == nil {
-		answers = map[string]any{}
-	}
-	return json.Marshal(answers)
+	return json.Marshal(model.NormalizeAnswers(answers))
 }
 
 func IsKnownServiceError(err error) bool {

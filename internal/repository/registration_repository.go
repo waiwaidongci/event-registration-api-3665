@@ -16,7 +16,7 @@ func (r *Repository) CreateRegistration(ctx context.Context, tx DBTX, eventID, u
 		VALUES ($1, $2, $3::jsonb, 'registered')
 		RETURNING id, event_id, user_id, answers::text, status, registered_at, cancelled_at`
 
-	answersJSON, err := json.Marshal(answers)
+	answersJSON, err := json.Marshal(model.NormalizeAnswers(answers))
 	if err != nil {
 		return nil, err
 	}
@@ -30,7 +30,7 @@ func (r *Repository) ReactivateRegistration(ctx context.Context, tx DBTX, regist
 		WHERE id = $1
 		RETURNING id, event_id, user_id, answers::text, status, registered_at, cancelled_at`
 
-	answersJSON, err := json.Marshal(answers)
+	answersJSON, err := json.Marshal(model.NormalizeAnswers(answers))
 	if err != nil {
 		return nil, err
 	}
