@@ -9,7 +9,7 @@ import (
 
 func statusForError(err error) (int, bool) {
 	switch {
-	case errors.Is(err, service.ErrInvalidCredentials):
+	case service.IsAuthServiceError(err):
 		return http.StatusUnauthorized, true
 	case errors.Is(err, service.ErrUsernameTaken):
 		return http.StatusConflict, true
