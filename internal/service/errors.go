@@ -13,4 +13,5 @@ var (
 	ErrAlreadyCancelled     = errors.New("registration is already cancelled")
 	ErrForbidden            = errors.New("forbidden")
 	ErrInvalidAnswers       = errors.New("invalid answers")
+	ErrEventAlreadyStarted  = errors.New("event has already started")
 )
