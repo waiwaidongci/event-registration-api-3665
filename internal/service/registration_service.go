@@ -143,9 +143,7 @@ func (s *RegistrationService) ListByEvent(ctx context.Context, eventID int64) ([
 }
 
 func validateAnswers(questions []model.Question, answers map[string]any) error {
-	if answers == nil {
-		answers = map[string]any{}
-	}
+	answers = model.NormalizeAnswers(answers)
 
 	for _, question := range questions {
 		value, exists := answers[question.Key]
@@ -162,7 +160,7 @@ func validateAnswers(questions []model.Question, answers map[string]any) error {
 				return fmt.Errorf("%w: %s must be a string", ErrInvalidAnswers, question.Key)
 			}
 		case "checkbox":
-			if !isCheckboxArray(value) {
+			if _, ok := model.NormalizeListValue(value); !ok {
 				return fmt.Errorf("%w: %s must be an array", ErrInvalidAnswers, question.Key)
 			}
 		}
@@ -178,19 +176,8 @@ func isEmptyAnswer(value any) bool {
 		return len(v) == 0
 	case []any:
 		return len(v) == 0
-	case []string:
-		return len(v) == 0
 	case map[string]any:
 		return len(v) == 0
-	default:
-		return false
-	}
-}
-
-func isCheckboxArray(value any) bool {
-	switch value.(type) {
-	case []any, []string:
-		return true
 	default:
 		return false
 	}

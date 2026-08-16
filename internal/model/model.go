@@ -55,10 +55,14 @@ type RegistrationDetail struct {
 
 func (r *Registration) UnmarshalAnswers(data []byte) error {
 	if len(data) == 0 {
-		r.Answers = map[string]any{}
+		r.Answers = NormalizeAnswers(nil)
 		return nil
 	}
-	return json.Unmarshal(data, &r.Answers)
+	if err := json.Unmarshal(data, &r.Answers); err != nil {
+		return err
+	}
+	r.Answers = NormalizeAnswers(r.Answers)
+	return nil
 }
 
 func (e *Event) UnmarshalQuestions(data []byte) error {

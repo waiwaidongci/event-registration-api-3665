@@ -8,6 +8,8 @@ import (
 	"sort"
 	"strconv"
 	"time"
+
+	"github.com/example/event-registration-api/internal/model"
 )
 
 type CSVService struct {
@@ -78,16 +80,13 @@ func formatAnswer(value any) string {
 		return ""
 	case string:
 		return v
-	case []any:
-		parts := make([]string, 0, len(v))
-		for _, item := range v {
-			parts = append(parts, fmt.Sprintf("%v", item))
+	case []any, []string:
+		items, ok := model.NormalizeListValue(value)
+		if !ok {
+			return fmt.Sprintf("%v", value)
 		}
-		sort.Strings(parts)
-		return joinNonEmpty(parts, ";")
-	case []string:
-		parts := make([]string, 0, len(v))
-		for _, item := range v {
+		parts := make([]string, 0, len(items))
+		for _, item := range items {
 			parts = append(parts, fmt.Sprintf("%v", item))
 		}
 		sort.Strings(parts)
